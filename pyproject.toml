@@ -1,0 +1,9 @@
+[project]
+name = "aeolus"
+version = "0.1.0"
+description = "AEOLUS: autonomous multi-agent build system for PhantomLayer Research"
+requires-python = ">=3.11,<3.14"
+dependencies = []   # stdlib only; 'cryptography' optional (release signing), 'pytest' optional (test runner)
+
+[project.scripts]
+aeolus = "aeolus.cli:main"

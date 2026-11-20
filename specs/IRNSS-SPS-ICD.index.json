@@ -1,0 +1,1765 @@
+[
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "1.0",
+    "title": "First release                                     June - 2014",
+    "page": 3,
+    "keywords": [
+      "2014",
+      "first",
+      "june",
+      "release"
+    ],
+    "symbols_lost": true,
+    "lost_count": 9
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "1.1",
+    "title": "SCOPE OF THE DOCUMENT.......................................................................................... 1",
+    "page": 6,
+    "keywords": [
+      "document",
+      "scope",
+      "the"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "1.2",
+    "title": "DOCUMENT OVERVIEW................................................................................................ 1",
+    "page": 6,
+    "keywords": [
+      "document",
+      "overview"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.1",
+    "title": "IRNSS ARCHITECTURE.................................................................................................. 2",
+    "page": 6,
+    "keywords": [
+      "architecture",
+      "irnss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.2",
+    "title": "IRNSS SPACE SEGMENT ................................................................................................ 2",
+    "page": 6,
+    "keywords": [
+      "irnss",
+      "segment",
+      "space"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.3",
+    "title": "IRNSS GROUND SEGMENT ........................................................................................... 2",
+    "page": 6,
+    "keywords": [
+      "ground",
+      "irnss",
+      "segment"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.4",
+    "title": "USER SEGMENT .............................................................................................................. 3",
+    "page": 6,
+    "keywords": [
+      "segment",
+      "user"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.5",
+    "title": "IRNSS SERVICES ............................................................................................................. 3",
+    "page": 6,
+    "keywords": [
+      "irnss",
+      "services"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.1",
+    "title": "IRNSS FREQUENCY BANDS.......................................................................................... 4",
+    "page": 6,
+    "keywords": [
+      "bands",
+      "frequency",
+      "irnss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.2",
+    "title": "IRNSS CARRIER FREQUENCIES................................................................................... 4",
+    "page": 6,
+    "keywords": [
+      "carrier",
+      "frequencies",
+      "irnss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3",
+    "title": "MODULATION SCHEME ................................................................................................ 5",
+    "page": 6,
+    "keywords": [
+      "modulation",
+      "scheme"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3.1",
+    "title": "Standard Positioning Service .................................................................................................. 5",
+    "page": 6,
+    "keywords": [
+      "positioning",
+      "service",
+      "standard"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3.2",
+    "title": "Interplex Modulation .............................................................................................................. 5",
+    "page": 6,
+    "keywords": [
+      "interplex",
+      "modulation"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.4",
+    "title": "TRANSMITTED SIGNAL PHASE NOISE ...................................................................... 7",
+    "page": 6,
+    "keywords": [
+      "noise",
+      "phase",
+      "signal",
+      "transmitted"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.5",
+    "title": "CORRELATION LOSS...................................................................................................... 8",
+    "page": 6,
+    "keywords": [
+      "correlation",
+      "loss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.6",
+    "title": "TRANSMITTED SIGNALS CODE/DATA COHERENCY ............................................. 8",
+    "page": 6,
+    "keywords": [
+      "code",
+      "coherency",
+      "data",
+      "signals",
+      "transmitted"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.7",
+    "title": "SPURIOUS CHARACTERISTICS.................................................................................... 8",
+    "page": 6,
+    "keywords": [
+      "characteristics",
+      "spurious"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.8",
+    "title": "RECIEVED POWER LEVELS ON GROUND ................................................................. 8",
+    "page": 6,
+    "keywords": [
+      "ground",
+      "levels",
+      "power",
+      "recieved"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.8.1",
+    "title": "Minimum Levels ..................................................................................................................... 8",
+    "page": 6,
+    "keywords": [
+      "levels",
+      "minimum"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.8.2",
+    "title": "Maximum Levels .................................................................................................................... 8",
+    "page": 6,
+    "keywords": [
+      "levels",
+      "maximum"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.9",
+    "title": "POLARIZATION CHARACTERISTICS.......................................................................... 9",
+    "page": 6,
+    "keywords": [
+      "characteristics",
+      "polarization"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.10",
+    "title": "CHANNEL GROUP DELAY .......................................................................................... 9",
+    "page": 6,
+    "keywords": [
+      "channel",
+      "delay",
+      "group"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "4.1",
+    "title": "PRN CODES FOR SPS .................................................................................................... 10",
+    "page": 6,
+    "keywords": [
+      "codes",
+      "for",
+      "prn",
+      "sps"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "4.1.1",
+    "title": "SPS Code Generation............................................................................................................ 10",
+    "page": 6,
+    "keywords": [
+      "code",
+      "generation",
+      "sps"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.1",
+    "title": "BIT AND BYTE ORDERING CRITERIA ...................................................................... 13",
+    "page": 6,
+    "keywords": [
+      "and",
+      "bit",
+      "byte",
+      "criteria",
+      "ordering"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.2",
+    "title": "FEC ENCODING ............................................................................................................. 13",
+    "page": 6,
+    "keywords": [
+      "encoding",
+      "fec"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.3",
+    "title": "INTERLEAVING ............................................................................................................. 14",
+    "page": 7,
+    "keywords": [
+      "interleaving"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.4",
+    "title": "SYNC WORD................................................................................................................... 14",
+    "page": 7,
+    "keywords": [
+      "sync",
+      "word"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.5",
+    "title": "TAIL BITS........................................................................................................................ 14",
+    "page": 7,
+    "keywords": [
+      "bits",
+      "tail"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.6",
+    "title": "CYCLIC REDUNDANCY CHECK (CRC)..................................................................... 14",
+    "page": 7,
+    "keywords": [
+      "check",
+      "crc",
+      "cyclic",
+      "redundancy"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.7",
+    "title": "IRNSS SYSTEM TIME.................................................................................................... 15",
+    "page": 7,
+    "keywords": [
+      "irnss",
+      "system",
+      "time"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.8",
+    "title": "COORDINATE SYSTEM................................................................................................ 15",
+    "page": 7,
+    "keywords": [
+      "coordinate",
+      "system"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9",
+    "title": "FRAME STRUCTURE .................................................................................................... 15",
+    "page": 7,
+    "keywords": [
+      "frame",
+      "structure"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1",
+    "title": "Sub Frame Structure ............................................................................................................. 15",
+    "page": 7,
+    "keywords": [
+      "frame",
+      "structure",
+      "sub"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10",
+    "title": "IRNSS NAVIGATION DATA....................................................................................... 17",
+    "page": 7,
+    "keywords": [
+      "data",
+      "irnss",
+      "navigation"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10.1",
+    "title": "Primary Navigation Parameters .......................................................................................... 17",
+    "page": 7,
+    "keywords": [
+      "navigation",
+      "parameters",
+      "primary"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10.2",
+    "title": "Secondary Navigation Parameters ...................................................................................... 17",
+    "page": 7,
+    "keywords": [
+      "navigation",
+      "parameters",
+      "secondary"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10.3",
+    "title": "Idle Pattern .......................................................................................................................... 18",
+    "page": 7,
+    "keywords": [
+      "idle",
+      "pattern"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1",
+    "title": "SUBFRAME DATA FORMAT ....................................................................................... 19",
+    "page": 7,
+    "keywords": [
+      "data",
+      "format",
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.1",
+    "title": "Subframe 1 Data Format ....................................................................................................... 19",
+    "page": 7,
+    "keywords": [
+      "data",
+      "format",
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.2",
+    "title": "Subframe 2 Data Format ....................................................................................................... 20",
+    "page": 7,
+    "keywords": [
+      "data",
+      "format",
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3",
+    "title": "Subframe 3 & 4 Data Format (IRNSS Message Structure) .................................................. 21",
+    "page": 7,
+    "keywords": [
+      "data",
+      "format",
+      "irnss",
+      "message",
+      "structure",
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2",
+    "title": "DATA CONTENTS.......................................................................................................... 29",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1",
+    "title": "Subframe 1 & Subframe 2 .................................................................................................... 29",
+    "page": 7,
+    "keywords": [
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.2",
+    "title": "Message Type 5 Data Contents............................................................................................. 32",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.3",
+    "title": "Message Type 7 Data Contents............................................................................................. 36",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.4",
+    "title": "Message Type 9 Data Contents............................................................................................. 36",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.5",
+    "title": "Message Type 11 Data Contents........................................................................................... 37",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.6",
+    "title": "Message Type 14 Data Contents........................................................................................... 38",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.7",
+    "title": "Message Type 18 Data Contents........................................................................................... 39",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.8",
+    "title": "Message Type 26 Data Contents........................................................................................... 40",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.9",
+    "title": "Message Type 0 Data Contents............................................................................................. 41",
+    "page": 7,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.3",
+    "title": "BROADCAST INTERVALS ........................................................................................... 41",
+    "page": 7,
+    "keywords": [
+      "broadcast",
+      "intervals"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "1.1",
+    "title": "SCOPE OF THE DOCUMENT",
+    "page": 11,
+    "keywords": [
+      "document",
+      "scope",
+      "the"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "1.2",
+    "title": "DOCUMENT OVERVIEW",
+    "page": 11,
+    "keywords": [
+      "document",
+      "overview"
+    ],
+    "symbols_lost": true,
+    "lost_count": 6
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.1",
+    "title": "IRNSS ARCHITECTURE",
+    "page": 12,
+    "keywords": [
+      "architecture",
+      "irnss"
+    ],
+    "symbols_lost": true,
+    "lost_count": 3
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.2",
+    "title": "IRNSS SPACE SEGMENT",
+    "page": 12,
+    "keywords": [
+      "irnss",
+      "segment",
+      "space"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.3",
+    "title": "IRNSS GROUND SEGMENT",
+    "page": 12,
+    "keywords": [
+      "ground",
+      "irnss",
+      "segment"
+    ],
+    "symbols_lost": true,
+    "lost_count": 7
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.4",
+    "title": "USER SEGMENT",
+    "page": 13,
+    "keywords": [
+      "segment",
+      "user"
+    ],
+    "symbols_lost": true,
+    "lost_count": 3
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2.5",
+    "title": "IRNSS SERVICES",
+    "page": 13,
+    "keywords": [
+      "irnss",
+      "services"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.1",
+    "title": "IRNSS FREQUENCY BANDS",
+    "page": 14,
+    "keywords": [
+      "bands",
+      "frequency",
+      "irnss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2483.50",
+    "title": "MHz",
+    "page": 14,
+    "keywords": [
+      "2483",
+      "mhz"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2492.028",
+    "title": "MHz",
+    "page": 14,
+    "keywords": [
+      "028",
+      "2492",
+      "mhz"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2500.00",
+    "title": "MHz",
+    "page": 14,
+    "keywords": [
+      "2500",
+      "mhz"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.2",
+    "title": "IRNSS CARRIER FREQUENCIES",
+    "page": 14,
+    "keywords": [
+      "carrier",
+      "frequencies",
+      "irnss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "2492.028",
+    "title": "MHz       16.5MHz (2483.50 \u2013 2500.00MHz)",
+    "page": 15,
+    "keywords": [
+      "00mhz",
+      "028",
+      "2483",
+      "2492",
+      "2500",
+      "5mhz",
+      "mhz"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3",
+    "title": "MODULATION SCHEME",
+    "page": 15,
+    "keywords": [
+      "modulation",
+      "scheme"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3.1",
+    "title": "Standard Positioning Service",
+    "page": 15,
+    "keywords": [
+      "positioning",
+      "service",
+      "standard"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3.2",
+    "title": "Interplex Modulation",
+    "page": 15,
+    "keywords": [
+      "interplex",
+      "modulation"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.3.2.1",
+    "title": "Mathematical Description",
+    "page": 15,
+    "keywords": [
+      "description",
+      "mathematical"
+    ],
+    "symbols_lost": true,
+    "lost_count": 3
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.4",
+    "title": "TRANSMITTED SIGNAL PHASE NOISE",
+    "page": 17,
+    "keywords": [
+      "noise",
+      "phase",
+      "signal",
+      "transmitted"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.5",
+    "title": "CORRELATION LOSS",
+    "page": 18,
+    "keywords": [
+      "correlation",
+      "loss"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.6",
+    "title": "TRANSMITTED SIGNALS CODE/DATA COHERENCY",
+    "page": 18,
+    "keywords": [
+      "code",
+      "coherency",
+      "data",
+      "signals",
+      "transmitted"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.7",
+    "title": "SPURIOUS CHARACTERISTICS",
+    "page": 18,
+    "keywords": [
+      "characteristics",
+      "spurious"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.8",
+    "title": "RECIEVED POWER LEVELS ON GROUND",
+    "page": 18,
+    "keywords": [
+      "ground",
+      "levels",
+      "power",
+      "recieved"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.8.1",
+    "title": "Minimum Levels",
+    "page": 18,
+    "keywords": [
+      "levels",
+      "minimum"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.8.2",
+    "title": "Maximum Levels",
+    "page": 18,
+    "keywords": [
+      "levels",
+      "maximum"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.9",
+    "title": "POLARIZATION CHARACTERISTICS",
+    "page": 19,
+    "keywords": [
+      "characteristics",
+      "polarization"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "3.10",
+    "title": "CHANNEL GROUP DELAY",
+    "page": 19,
+    "keywords": [
+      "channel",
+      "delay",
+      "group"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "4.1",
+    "title": "PRN CODES FOR SPS",
+    "page": 20,
+    "keywords": [
+      "codes",
+      "for",
+      "prn",
+      "sps"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "4.1.1",
+    "title": "SPS Code Generation",
+    "page": 20,
+    "keywords": [
+      "code",
+      "generation",
+      "sps"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.1",
+    "title": "BIT AND BYTE ORDERING CRITERIA",
+    "page": 23,
+    "keywords": [
+      "and",
+      "bit",
+      "byte",
+      "criteria",
+      "ordering"
+    ],
+    "symbols_lost": true,
+    "lost_count": 2
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.2",
+    "title": "FEC ENCODING",
+    "page": 23,
+    "keywords": [
+      "encoding",
+      "fec"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.3",
+    "title": "INTERLEAVING",
+    "page": 24,
+    "keywords": [
+      "interleaving"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.4",
+    "title": "SYNC WORD",
+    "page": 24,
+    "keywords": [
+      "sync",
+      "word"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.5",
+    "title": "TAIL BITS",
+    "page": 24,
+    "keywords": [
+      "bits",
+      "tail"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.6",
+    "title": "CYCLIC REDUNDANCY CHECK (CRC)",
+    "page": 24,
+    "keywords": [
+      "check",
+      "crc",
+      "cyclic",
+      "redundancy"
+    ],
+    "symbols_lost": true,
+    "lost_count": 3
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.7",
+    "title": "IRNSS SYSTEM TIME",
+    "page": 25,
+    "keywords": [
+      "irnss",
+      "system",
+      "time"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.8",
+    "title": "COORDINATE SYSTEM",
+    "page": 25,
+    "keywords": [
+      "coordinate",
+      "system"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9",
+    "title": "FRAME STRUCTURE",
+    "page": 25,
+    "keywords": [
+      "frame",
+      "structure"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1",
+    "title": "Sub Frame Structure",
+    "page": 25,
+    "keywords": [
+      "frame",
+      "structure",
+      "sub"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.1",
+    "title": "TLM",
+    "page": 26,
+    "keywords": [
+      "tlm"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.2",
+    "title": "Time of Week Count (TOWC)",
+    "page": 26,
+    "keywords": [
+      "count",
+      "time",
+      "towc",
+      "week"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.3",
+    "title": "Alert Flag",
+    "page": 26,
+    "keywords": [
+      "alert",
+      "flag"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.4",
+    "title": "AutoNav",
+    "page": 26,
+    "keywords": [
+      "autonav"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.5",
+    "title": "Subframe ID",
+    "page": 26,
+    "keywords": [
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.6",
+    "title": "Spare Bit",
+    "page": 27,
+    "keywords": [
+      "bit",
+      "spare"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.7",
+    "title": "Message ID",
+    "page": 27,
+    "keywords": [
+      "message"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.9.1.8",
+    "title": "PRN ID",
+    "page": 27,
+    "keywords": [
+      "prn"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10",
+    "title": "IRNSS NAVIGATION DATA",
+    "page": 27,
+    "keywords": [
+      "data",
+      "irnss",
+      "navigation"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10.1",
+    "title": "Primary Navigation Parameters",
+    "page": 27,
+    "keywords": [
+      "navigation",
+      "parameters",
+      "primary"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10.2",
+    "title": "Secondary Navigation Parameters",
+    "page": 27,
+    "keywords": [
+      "navigation",
+      "parameters",
+      "secondary"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "5.10.3",
+    "title": "Idle Pattern",
+    "page": 28,
+    "keywords": [
+      "idle",
+      "pattern"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1",
+    "title": "SUBFRAME DATA FORMAT                                                      The bit layout of",
+    "page": 29,
+    "keywords": [
+      "bit",
+      "data",
+      "format",
+      "layout",
+      "subframe",
+      "the"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.1",
+    "title": "Subframe 1 Data Format",
+    "page": 29,
+    "keywords": [
+      "data",
+      "format",
+      "subframe"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.2",
+    "title": "Subframe 2 Data Format",
+    "page": 30,
+    "keywords": [
+      "data",
+      "format",
+      "subframe"
+    ],
+    "symbols_lost": true,
+    "lost_count": 21
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3",
+    "title": "Subframe 3 & 4 Data Format (IRNSS Message Structure)",
+    "page": 31,
+    "keywords": [
+      "data",
+      "format",
+      "irnss",
+      "message",
+      "structure",
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.1",
+    "title": "Message Type 5 Data Format",
+    "page": 31,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.2",
+    "title": "Message Type 7 Data Format",
+    "page": 33,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 17
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.3",
+    "title": "Message Type 9 Data Format",
+    "page": 34,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.4",
+    "title": "Message Type 11 Data Format",
+    "page": 35,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.5",
+    "title": "Message Type 14 Data Format",
+    "page": 36,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.6",
+    "title": "Message Type 18 Data Format",
+    "page": 37,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.7",
+    "title": "Message Type 26 Data Format",
+    "page": 37,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.1.3.8",
+    "title": "Message Type 0 (Null Message) Data Format",
+    "page": 38,
+    "keywords": [
+      "data",
+      "format",
+      "message",
+      "null",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2",
+    "title": "DATA CONTENTS",
+    "page": 39,
+    "keywords": [
+      "contents",
+      "data"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1",
+    "title": "Subframe 1 & Subframe 2",
+    "page": 39,
+    "keywords": [
+      "subframe"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.1",
+    "title": "Week Number (WN)",
+    "page": 39,
+    "keywords": [
+      "number",
+      "week"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.2",
+    "title": "Clock Parameters",
+    "page": 39,
+    "keywords": [
+      "clock",
+      "parameters"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.3",
+    "title": "Issue of Data Ephemeris & Clock (IODEC)",
+    "page": 39,
+    "keywords": [
+      "clock",
+      "data",
+      "ephemeris",
+      "iodec",
+      "issue"
+    ],
+    "symbols_lost": true,
+    "lost_count": 6
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.4",
+    "title": "User Range Accuracy (URA)",
+    "page": 40,
+    "keywords": [
+      "accuracy",
+      "range",
+      "ura",
+      "user"
+    ],
+    "symbols_lost": true,
+    "lost_count": 4
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.5",
+    "title": "Total Group Delay (TGD)",
+    "page": 41,
+    "keywords": [
+      "delay",
+      "group",
+      "tgd",
+      "total"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.6",
+    "title": "Signal Health Flags",
+    "page": 41,
+    "keywords": [
+      "flags",
+      "health",
+      "signal"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.7",
+    "title": "Other Parameters",
+    "page": 41,
+    "keywords": [
+      "other",
+      "parameters"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.1.8",
+    "title": "Ephemeris Parameters",
+    "page": 41,
+    "keywords": [
+      "ephemeris",
+      "parameters"
+    ],
+    "symbols_lost": true,
+    "lost_count": 4
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.2",
+    "title": "Message Type 5 Data Contents",
+    "page": 42,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 6
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.3",
+    "title": "Message Type 7 Data Contents",
+    "page": 46,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 4
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.4",
+    "title": "Message Type 9 Data Contents",
+    "page": 46,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.5",
+    "title": "Message Type 11 Data Contents",
+    "page": 47,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.5.1",
+    "title": "Earth Orientation Parameters",
+    "page": 47,
+    "keywords": [
+      "earth",
+      "orientation",
+      "parameters"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.5.2",
+    "title": "Ionosphere Correction Coefficients",
+    "page": 47,
+    "keywords": [
+      "coefficients",
+      "correction",
+      "ionosphere"
+    ],
+    "symbols_lost": true,
+    "lost_count": 2
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.6",
+    "title": "Message Type 14 Data Contents",
+    "page": 48,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": true,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.7",
+    "title": "Message Type 18 Data Contents",
+    "page": 49,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.8",
+    "title": "Message Type 26 Data Contents",
+    "page": 50,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.2.9",
+    "title": "Message Type 0 Data Contents",
+    "page": 51,
+    "keywords": [
+      "contents",
+      "data",
+      "message",
+      "type"
+    ],
+    "symbols_lost": false,
+    "lost_count": 0
+  },
+  {
+    "spec": "IRNSS-SPS-ICD",
+    "section": "6.3",
+    "title": "BROADCAST INTERVALS",
+    "page": 51,
+    "keywords": [
+      "broadcast",
+      "intervals"
+    ],
+    "symbols_lost": true,
+    "lost_count": 309
+  }
+]

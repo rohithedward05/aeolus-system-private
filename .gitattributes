@@ -1,0 +1,23 @@
+# Force LF line endings for all text, specs, and JSON
+* text=auto eol=lf
+
+*.py text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+
+# Batch scripts require CRLF on Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pyc binary
+*.pyd binary
+*.ico binary

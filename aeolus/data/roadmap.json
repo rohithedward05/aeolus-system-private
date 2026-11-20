@@ -1,0 +1,55 @@
+{
+ "releases": [
+  {"id": "R0", "name": "Signal demo (Dec 2026)", "exit_tests": [
+    {"type": "oracle", "tag": "exit_r0_signal"}, {"type": "oracle", "tag": "exit_r0_power"}, {"type": "oracle", "tag": "exit_r0_iq"}]},
+  {"id": "R1", "name": "Lab slice (Jan 2027)", "exit_tests": [
+    {"type": "oracle", "tag": "exit_r1_message"}, {"type": "oracle", "tag": "exit_r1_sigmf"},
+    {"type": "external", "id": "independent_receiver_gps_fix", "tools_any": ["pocket_trk", "gnss-sdr"], "command": "python tools/run_independent_receiver.py --system gps"}]},
+  {"id": "R2", "name": "Sky + NavIC (Mar-Apr 2027)", "exit_tests": [
+    {"type": "oracle", "tag": "exit_r2_query"}, {"type": "oracle", "tag": "exit_r2_navic"}, {"type": "oracle", "tag": "exit_r2_gateway"},
+    {"type": "oracle", "tag": "exit_r2_conformance"},
+    {"type": "external", "id": "independent_receiver_navic_fix", "tools_any": ["pocket_trk", "FGI-GSRx"], "command": "python tools/run_independent_receiver.py --system navic"}]},
+  {"id": "R3", "name": "Research engine 0.4.0 (Jun-Jul 2027)", "exit_tests": [
+    {"type": "oracle", "tag": "exit_r3_receiver"}, {"type": "oracle", "tag": "exit_r3_interference"},
+    {"type": "oracle", "tag": "exit_r3_store"}, {"type": "oracle", "tag": "exit_r3_workbench"}, {"type": "bench"}]},
+  {"id": "R4", "name": "Desktop beta (Sep-Oct 2027)", "exit_tests": [
+    {"type": "oracle", "tag": "exit_r4_gateway"}, {"type": "oracle", "tag": "exit_r4_import"}, {"type": "bench"}]},
+  {"id": "R5", "name": "Research 1.0 (Dec 2027)", "exit_tests": [
+    {"type": "oracle", "tag": "exit_r5_profiles"}, {"type": "oracle", "tag": "exit_r5_dataset"}, {"type": "oracle", "tag": "exit_r5_report"}]}
+ ],
+ "tickets": [
+  {"id": "R0-SIG", "release": "R0", "title": "GPS L1 C/A signal synthesis (codes, NCOs, BPSK, sum)", "area": "signals", "modules": ["phantomlayer/signals/", "phantomlayer/protocol/"], "spec_refs": ["IS-GPS-200N"], "exit_tags": ["exit_r0_signal"], "estimate_h": 8},
+  {"id": "R0-PWR", "release": "R0", "title": "Received power and thermal noise floor (link budget)", "area": "sky", "modules": ["phantomlayer/sky/"], "spec_refs": ["IS-GPS-200N", "IRNSS-SPS-ICD"], "description": "Calculate user received power and thermal noise floor (link budget). Minimum received RF power for GPS L1 C/A: IS-GPS-200N Section 3.3.1.6, Table 3-Va (PDF page 35: Block IIR, IIR-M, IIF, GPS III, GPS IIIF, Channel L1, Signal C/A: -158.5 dBW) and Table 3-Vb (PDF page 36: GPS III, GPS IIIF, 30.69 MHz bandwidth, Channel L1, Signal C/A: -158.5 dBW). NavIC L5 SPS: IRNSS-SPS-ICD Section 3.8.1, Table 3-8 (PDF page 18, Signal L5 SPS BPSK(1): -159.0 dBW).", "exit_tags": ["exit_r0_power"], "estimate_h": 6},
+  {"id": "R0-IQ", "release": "R0", "title": "IQ file export: raw interleaved + JSON sidecar, 8/16-bit and float32", "area": "gateway", "modules": ["phantomlayer/gateway/"], "deps": ["R0-SIG"], "exit_tags": ["exit_r0_iq"], "estimate_h": 6},
+
+  {"id": "R1-MSG", "release": "R1", "cycle": "C6a", "title": "GPS LNAV navigation message to spec (coding, parity, timing)", "area": "protocol", "modules": ["phantomlayer/protocol/"], "spec_refs": ["IS-GPS-200N"], "deps": ["R0-SIG"], "exit_tags": ["exit_r1_message"], "estimate_h": 12},
+  {"id": "R1-SIGMF", "release": "R1", "cycle": "C12a", "title": "SigMF export with truth annotations", "area": "gateway", "modules": ["phantomlayer/gateway/"], "spec_refs": ["SigMF"], "deps": ["R0-IQ"], "exit_tags": ["exit_r1_sigmf"], "estimate_h": 6},
+  {"id": "R1-RXTEST", "release": "R1", "title": "Independent-receiver harness: tools/run_independent_receiver.py (runs PocketSDR/GNSS-SDR on generated IQ, checks fix vs truth)", "area": "service", "modules": ["tools/"], "deps": ["R1-MSG", "R1-SIGMF"], "estimate_h": 8},
+
+  {"id": "R2-A2", "release": "R2", "cycle": "A2", "title": "PhantomSky query interface v1: SkyQuery/SkyAnswer, polynomial windows, attitude, antenna pattern", "area": "sky", "modules": ["phantomlayer/sky/", "phantomlayer/contracts/"], "spec_refs": ["IS-GPS-200N", "IRNSS-SPS-ICD"], "deps": ["R1-MSG"], "exit_tags": ["exit_r2_query"], "estimate_h": 24},
+  {"id": "R2-C13", "release": "R2", "cycle": "C13", "title": "NavIC L5 SPS signal and navigation message (only what the public SPS ICD defines)", "area": "protocol", "modules": ["phantomlayer/protocol/", "phantomlayer/signals/"], "spec_refs": ["IRNSS-SPS-ICD"], "deps": ["R0-SIG"], "exit_tags": ["exit_r2_navic"], "estimate_h": 24},
+  {"id": "R2-A3", "release": "R2", "cycle": "A3", "title": "Gateway v1: files, ZeroMQ, named pipes; stream descriptions; off by default; allow-list", "area": "gateway", "modules": ["phantomlayer/gateway/"], "spec_refs": ["SigMF"], "deps": ["R1-SIGMF"], "exit_tags": ["exit_r2_gateway"], "estimate_h": 16},
+  {"id": "R2-CONF", "release": "R2", "title": "Conformance suite v1: codes, messages, orbits, physics layers, formats, determinism", "area": "workbench", "modules": ["phantomlayer/shield/"], "deps": ["R2-A2", "R2-C13", "R2-A3"], "exit_tags": ["exit_r2_conformance"], "estimate_h": 16},
+  {"id": "H-LEGAL", "release": "R2", "kind": "human", "title": "Legal review of GPL/LGPL licence boundaries (Session 5)", "requires_founder": ["legal"], "estimate_h": 0},
+  {"id": "H-INTERVIEWS", "release": "R2", "kind": "human", "title": "Researcher interviews: confirm stream protocol list and file formats", "requires_founder": ["human_task"], "estimate_h": 0},
+
+  {"id": "R3-A1", "release": "R3", "cycle": "A1", "title": "Control API (gRPC) and process skeleton: Conductor, supervision, shared-memory IQ ring, event bus", "area": "service", "modules": ["phantomlayer/service/"], "deps": ["R2-A2"], "estimate_h": 30},
+  {"id": "R3-C4", "release": "R3", "cycle": "C4-C7", "title": "Reference receiver closed loop: acquisition, tracking, measurements, position", "area": "receiver", "modules": ["phantomlayer/sdr/"], "deps": ["R2-A2", "R2-C13"], "exit_tags": ["exit_r3_receiver"], "estimate_h": 40},
+  {"id": "R3-C8", "release": "R3", "cycle": "C8", "title": "Interference waveform families (CW, swept, pulsed, wideband) with schedules", "area": "interference", "modules": ["phantomlayer/signals/"], "deps": ["R2-A2"], "exit_tags": ["exit_r3_interference"], "estimate_h": 20},
+  {"id": "R3-DECEPT", "release": "R3", "title": "Fixed deception library profiles at defined levels", "area": "interference", "modules": ["phantomlayer/library/"], "deps": ["R3-C8"], "requires_founder": ["redline"], "estimate_h": 12},
+  {"id": "R3-A4", "release": "R3", "cycle": "A4", "title": "Run Store: bundles, catalogue, recipes and bit-identical regeneration", "area": "store", "modules": ["phantomlayer/store/"], "deps": ["R3-A1"], "exit_tags": ["exit_r3_store"], "estimate_h": 20},
+  {"id": "R3-A5", "release": "R3", "cycle": "A5", "title": "Workbench core (offline): spectrum, interference events, acquisition/tracking monitors, scoring vs truth", "area": "workbench", "modules": ["phantomlayer/shield/"], "deps": ["R3-A4", "R3-C8"], "exit_tags": ["exit_r3_workbench"], "estimate_h": 30},
+  {"id": "R3-RT", "release": "R3", "title": "Real-time path: 1 receiver, 1 band at >=1.5x margin (bench/realtime_margin.py)", "area": "signals", "modules": ["phantomlayer/signals/", "bench/"], "deps": ["R3-A1", "R2-A2"], "perf_gate": true, "estimate_h": 24},
+  {"id": "H-WORKSTATION", "release": "R3", "kind": "human", "title": "Purchase reference workstation for real-time targets", "requires_founder": ["spend"], "estimate_h": 0},
+
+  {"id": "R4-A6", "release": "R4", "cycle": "A6", "title": "Desktop shell and workspaces (Studio, Sky View, Run Console, Signal Lab, Inspector)", "area": "desktop", "modules": ["phantomlayer/desktop/"], "deps": ["R3-A1"], "estimate_h": 60},
+  {"id": "R4-A3B", "release": "R4", "cycle": "A3", "title": "Gateway: TCP, UDP/VITA 49, SoapySDR virtual device", "area": "gateway", "modules": ["phantomlayer/gateway/"], "spec_refs": ["VITA-49"], "deps": ["R2-A3"], "exit_tags": ["exit_r4_gateway"], "estimate_h": 24},
+  {"id": "R4-IMPORT", "release": "R4", "title": "Real-recording import (SigMF/raw) into the Workbench", "area": "workbench", "modules": ["phantomlayer/shield/"], "deps": ["R3-A5"], "exit_tags": ["exit_r4_import"], "estimate_h": 12},
+  {"id": "R4-RT4", "release": "R4", "title": "Real time: 4 receivers x 2 bands with margin >=1.5x", "area": "signals", "modules": ["phantomlayer/signals/", "bench/"], "deps": ["R3-RT"], "perf_gate": true, "estimate_h": 30},
+
+  {"id": "R5-A5B", "release": "R5", "cycle": "A5", "title": "Workbench profiles: interference survey, spoofing indicators, detector evaluation, receiver comparison, blind mode", "area": "workbench", "modules": ["phantomlayer/shield/"], "deps": ["R4-IMPORT"], "exit_tags": ["exit_r5_profiles"], "estimate_h": 30},
+  {"id": "R5-A7", "release": "R5", "cycle": "A7", "title": "Campaigns and dataset generation: labels, leakage-free splits, dataset cards", "area": "dataset", "modules": ["phantomlayer/dataset/"], "deps": ["R3-A4"], "exit_tags": ["exit_r5_dataset"], "estimate_h": 24},
+  {"id": "R5-A8", "release": "R5", "cycle": "A8", "title": "Licence file, Ed25519 signing, compiled packaging, installers", "area": "service", "modules": ["phantomlayer/service/"], "deps": ["R3-A1"], "requires_founder": ["legal"], "estimate_h": 24},
+  {"id": "R5-REPORT", "release": "R5", "title": "Signed conformance report generation", "area": "workbench", "modules": ["phantomlayer/shield/"], "deps": ["R2-CONF"], "exit_tags": ["exit_r5_report"], "estimate_h": 12}
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "permissive": ["numpy","scipy","cupy","cupy-cuda12x","pyzmq","msgpack","pyarrow","pandas","h5py","grpcio","grpcio-tools","protobuf","cryptography","pytest","ruff","mypy","import-linter","pyqtgraph","vispy","numba","cython","nuitka","pybind11","gnss-lib-py","pyyaml","soapysdr","matplotlib","tqdm","jsonschema","pydantic"],
+ "lgpl": ["sigmf","pyside6"],
+ "copyleft": ["gnuradio","gnss-sdr","gnsssdr","pyfgi","fgi-gsrx","pyqt5","pyqt6","pyqtgraph-gpl"]
+}

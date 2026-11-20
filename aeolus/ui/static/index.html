@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMBASTION // AEOLUS Control Center — PhantomLayer Research</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-text">
+        <h1>AMBASTION // AEOLUS</h1>
+        <p>Autonomous Research Engine & Verification Center</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Live AG-UI SSE Stream Status -->
+      <span class="badge" id="header-conn-badge">
+        <span class="dot" id="conn-status-dot"></span>
+        <span id="conn-status-text">CONNECTING...</span>
+      </span>
+
+      <!-- Active Model Badge -->
+      <span class="badge" id="header-model-badge">
+        <span class="dot cyan"></span>
+        <span id="header-model">MODEL: INITIALIZING</span>
+      </span>
+
+      <!-- GPS Time Badge -->
+      <span class="badge" id="header-gps-time">
+        GPS: WK 2341
+      </span>
+
+      <!-- Emergency Kill Switch Badge (Hidden unless active) -->
+      <span class="badge" id="header-killswitch" style="display: none;">
+        <span class="dot red pulsing"></span> KILL SWITCH ACTIVE
+      </span>
+
+      <!-- Theme Switcher (Dark/Light) -->
+      <button class="btn btn-secondary" id="theme-toggle-btn" aria-label="Toggle theme" style="padding: 6px 10px; font-size: 13px;">
+        ☀️
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs with Hash Routing -->
+  <nav role="tablist">
+    <a href="#overview" class="nav-tab active" id="nav-tab-overview" role="tab">
+      <span>📊</span> Overview
+    </a>
+    <a href="#pipeline" class="nav-tab" id="nav-tab-pipeline" role="tab">
+      <span>🔀</span> Live Pipeline
+    </a>
+    <a href="#inbox" class="nav-tab" id="nav-tab-inbox" role="tab">
+      <span>📥</span> Founder Inbox <span class="tab-badge" id="inbox-count-badge">0</span>
+    </a>
+    <a href="#releases" class="nav-tab" id="nav-tab-releases" role="tab">
+      <span>📦</span> Releases
+    </a>
+    <a href="#evidence" class="nav-tab" id="nav-tab-evidence" role="tab">
+      <span>🔒</span> Evidence & Ledger
+    </a>
+    <a href="#playbooks" class="nav-tab" id="nav-tab-playbooks" role="tab">
+      <span>📋</span> Playbooks
+    </a>
+    <a href="#settings" class="nav-tab" id="nav-tab-settings" role="tab">
+      <span>⚙️</span> Settings
+    </a>
+    <a href="#terminal" class="nav-tab" id="nav-tab-terminal" role="tab">
+      <span>💻</span> Terminal
+    </a>
+    <a href="#radar" class="nav-tab" id="nav-tab-radar" role="tab">
+      <span>📡</span> Signal Lab & Radar
+    </a>
+  </nav>
+
+  <!-- Main Workspaces -->
+  <main>
+
+    <!-- Tab 1: Overview -->
+    <section id="tab-overview" class="tab-content active" role="tabpanel">
+      <!-- Top Metrics -->
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">Roadmap Tickets Merged</div>
+          <div class="metric-val" id="metric-progress">0 / 28</div>
+          <div class="metric-sub">Across Releases R0 through R5</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Founder Decision Queue</div>
+          <div class="metric-val" id="metric-queue">0 Parked</div>
+          <div class="metric-sub">Items requiring founder signoff</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Run Currency Spend</div>
+          <div class="metric-val" id="metric-cost">$0.00 / $25.00</div>
+          <div class="metric-sub" id="metric-day-cost">Day: $0.00 / $100.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Autonomous Verification</div>
+          <div class="metric-val" style="color: var(--emerald);">SEALED</div>
+          <div class="metric-sub">Independent Checker & Red-Line Gates</div>
+        </div>
+      </div>
+
+      <!-- Watchdog Alert Container -->
+      <div id="watchdog-alert-container"></div>
+
+      <!-- Interactive Ticket Dependency Graph -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🗺️ Roadmap Dependency Graph (Click any ticket for detail)</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">
+            Tiers: R0 Signal Demo → R1 Lab Slice → R2 Sky+NavIC → R3 Research 0.4 → R4 Beta → R5 1.0
+          </div>
+        </div>
+        <div style="overflow-x: auto; position: relative;">
+          <canvas id="depGraphCanvas" width="1280" height="340" style="width: 100%; max-width: 1280px; cursor: pointer;" tabindex="0" role="region" aria-label="Ticket Dependency Graph. Use Tab, Arrow keys, and Enter to inspect tickets."></canvas>
+          <div id="dep-graph-tooltip" class="graph-tooltip" role="tooltip" aria-hidden="true"></div>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: center; font-size: 11px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--text-dim); flex-wrap: wrap;">
+          <span style="font-weight: 700; color: var(--text-main);">Status Legend:</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(16, 185, 129, 0.2); border: 2px solid var(--emerald); display: inline-block;"></span> Merged</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(6, 182, 212, 0.2); border: 2px solid var(--cyan); display: inline-block;"></span> Running / Active</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(239, 68, 68, 0.2); border: 2px solid var(--crimson); display: inline-block;"></span> Parked (Attention)</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(100, 116, 139, 0.2); border: 2px solid var(--text-dim); display: inline-block;"></span> Pending / Unstarted</span>
+        </div>
+      </div>
+
+      <!-- Real Run Cost & Token Accounting Breakdown -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">💰 Run Cost & Token Accounting (Real Engine Telemetry Only)</div>
+          <div id="cost-telemetry-badge" class="badge">REAL TELEMETRY</div>
+        </div>
+        <div id="cost-breakdown-container">
+          <p style="color: var(--text-dim); font-size: 12px;">Loading telemetry accounting...</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Multi-Agent Matrix -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🤖 Multi-Agent Roster & Live State (Real Engine Telemetry)</div>
+        </div>
+        <div class="agent-grid" id="agent-matrix">
+          <p style="color: var(--text-dim); font-size: 12px;">Querying runtime agent states...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Live Pipeline Kanban Board -->
+    <section id="tab-pipeline" class="tab-content" role="tabpanel">
+      <div id="pipeline-no-specs-banner" style="display: none;"></div>
+      <div class="panel">
+        <!-- Pipeline Controls Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <label style="font-size: 12px; font-weight: 700; color: var(--text-dim);">Target Release:</label>
+            <select id="pipeline-select-release" style="padding: 6px 12px; background: var(--bg-card); border: 1px solid var(--border); color: #fff; border-radius: 4px; font-size: 12px;">
+              <option value="R0">R0: Signal demo</option>
+              <option value="R1">R1: Lab slice</option>
+              <option value="R2">R2: Sky + NavIC</option>
+              <option value="R3">R3: Research engine 0.4.0</option>
+              <option value="R4">R4: Desktop beta</option>
+              <option value="R5">R5: Research 1.0</option>
+              <option value="all">All Releases (R0-R5)</option>
+            </select>
+
+            <label style="font-size: 12px; font-weight: 700; color: var(--text-dim); margin-left: 10px;">Max Parallel:</label>
+            <input type="range" id="pipeline-slider-parallel" min="1" max="8" value="3" style="width: 100px;">
+            <span id="pipeline-parallel-val" style="font-family: var(--font-mono); font-size: 12px; color: var(--gold);">3</span>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary" id="pipeline-btn-run">⚡ Launch Pipeline</button>
+            <button class="btn btn-secondary" id="pipeline-btn-pause" disabled>⏸ Pause</button>
+            <button class="btn btn-reject" id="pipeline-btn-stop" disabled>⏹ Stop</button>
+          </div>
+        </div>
+
+        <!-- Run Warning / Error Banner -->
+        <div id="pipeline-run-error-banner" style="display: none; background: rgba(220, 38, 38, 0.15); border: 1px solid var(--red); color: #fca5a5; padding: 10px 14px; border-radius: 6px; font-size: 12px; margin-bottom: 14px;"></div>
+
+        <!-- Filter Select -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div class="panel-title">Stage Progression Board</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span style="font-size: 11px; color: var(--text-dim);">Filter:</span>
+            <select id="pipeline-release-filter" style="padding: 4px 8px; background: var(--bg-card); border: 1px solid var(--border); color: #fff; border-radius: 4px; font-size: 11px;">
+              <option value="all">All Releases</option>
+              <option value="R0">R0</option>
+              <option value="R1">R1</option>
+              <option value="R2">R2</option>
+              <option value="R3">R3</option>
+              <option value="R4">R4</option>
+              <option value="R5">R5</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 7-Stage Live Kanban Columns -->
+        <div class="pipeline-board">
+          <div class="pipeline-col">
+            <div class="pipeline-col-header">
+              <span>1. Spec</span> <span class="badge-mini" id="col-count-spec">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-spec"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header">
+              <span>2. Architect</span> <span class="badge-mini" id="col-count-architect">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-architect"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header">
+              <span>3. Build</span> <span class="badge-mini" id="col-count-build">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-build"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header">
+              <span>4. Check</span> <span class="badge-mini" id="col-count-check">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-check"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header">
+              <span>5. Review</span> <span class="badge-mini" id="col-count-review">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-review"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header">
+              <span>6. Perf</span> <span class="badge-mini" id="col-count-perf">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-perf"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header" style="color: var(--emerald);">
+              <span>7. Merge</span> <span class="badge-mini" id="col-count-merge">0</span>
+            </div>
+            <div class="pipeline-col-body" id="col-body-merge"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Founder Inbox -->
+    <section id="tab-inbox" class="tab-content" role="tabpanel">
+      <div id="inbox-no-specs-banner" style="display: none;"></div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📥 Founder Intervention & Decision Queue</div>
+          <div style="display: flex; gap: 8px;">
+            <select id="inbox-filter-kind" style="padding: 4px 8px; background: var(--bg-card); border: 1px solid var(--border); color: #fff; border-radius: 4px; font-size: 11px;">
+              <option value="all">All Parked Kinds</option>
+              <option value="spec_missing">Specification Missing</option>
+              <option value="oracle_disagreement">Oracle Disagreement</option>
+              <option value="redline">Red-Line (Charter)</option>
+              <option value="legal">Legal & Licensing</option>
+              <option value="spend">Spend & Budget</option>
+              <option value="spec_gap">Specification Gap</option>
+              <option value="arch_gap">Architectural Gap</option>
+              <option value="decided_change">Decided Item Change</option>
+              <option value="human_task">Human Task</option>
+              <option value="stuck">Agent Stalls / Stuck</option>
+            </select>
+            <button class="btn btn-emerald" id="inbox-btn-bulk-approve" style="font-size: 11px; padding: 4px 10px;">Bulk Approve Safe</button>
+            <button class="btn btn-secondary" id="inbox-btn-export-digest" style="font-size: 11px; padding: 4px 10px;">📋 Export Digest</button>
+          </div>
+        </div>
+
+        <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 12px; display: flex; gap: 16px;">
+          <span>Keyboard Shortcuts:</span>
+          <span><kbd style="padding: 2px 5px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px;">J</kbd> / <kbd style="padding: 2px 5px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px;">K</kbd> Navigate Cards</span>
+          <span><kbd style="padding: 2px 5px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px;">A</kbd> Approve</span>
+          <span><kbd style="padding: 2px 5px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px;">C</kbd> Approve & Continue</span>
+          <span><kbd style="padding: 2px 5px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px;">R</kbd> Reject</span>
+        </div>
+
+        <div class="digest-list" id="inbox-cards-container">
+          <p style="color: var(--text-dim); font-size: 12px;">Loading decision queue...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Releases -->
+    <section id="tab-releases" class="tab-content" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📦 Release Candidates & Integrity Gates (R0 – R5)</div>
+          <button class="btn btn-primary" id="btn-verify-integrity" style="font-size: 11px; padding: 6px 12px;">
+            🔒 Verify Ledger & Oracle
+          </button>
+        </div>
+        <div id="releases-list-container">
+          <p style="color: var(--text-dim); font-size: 12px;">Loading release roadmap...</p>
+        </div>
+      </div>
+
+      <!-- Candidate JSON Viewer -->
+      <div class="panel" id="candidate-json-viewer" style="display: none;">
+        <div class="panel-header">
+          <div class="panel-title">Candidate Manifest & Exit Evidence</div>
+          <button class="btn btn-secondary" onclick="document.getElementById('candidate-json-viewer').style.display='none'" style="font-size: 11px;">Close</button>
+        </div>
+        <div id="candidate-details-box"></div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Evidence & Ledger -->
+    <section id="tab-evidence" class="tab-content" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔒 Unbroken Evidence Chain Verification</div>
+        </div>
+
+        <!-- Searchable Requirements Explorer -->
+        <div style="margin-bottom: 14px;">
+          <input type="text" id="evidence-search-input" placeholder="Search requirement IDs (e.g. REQ-R0-SIG-001)..."
+                 style="width: 100%; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); color: #fff; border-radius: 4px; font-family: var(--font-mono); font-size: 12px;">
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;" id="evidence-req-chips">
+          <span style="color: var(--text-dim); font-size: 11px;">Loading requirements...</span>
+        </div>
+
+        <!-- Visual Hash Chain & Raw Audit Result -->
+        <div id="evidence-result-box" style="display: none; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+          <h4 style="color: var(--emerald); font-size: 13px; margin-bottom: 8px;">✓ Unbroken Cryptographic Evidence Chain</h4>
+          <div id="evidence-chain-vis"></div>
+          <pre id="evidence-raw-json" style="background: var(--bg-card-sub); padding: 12px; border-radius: 4px; color: #cbd5e1; font-family: var(--font-mono); font-size: 11px; max-height: 240px; overflow-y: auto; margin-top: 10px;"></pre>
+        </div>
+
+        <!-- Ledger Explorer -->
+        <div class="panel-header" style="margin-top: 24px;">
+          <div class="panel-title">📜 Cryptographic Hash-Chained Ledger Explorer</div>
+          <button class="btn btn-secondary" id="btn-load-ledger" style="font-size: 11px; padding: 4px 10px;">↻ Reload Ledger</button>
+        </div>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Seq #</th>
+                <th>Actor</th>
+                <th>Kind</th>
+                <th>Ticket</th>
+                <th>Hash Digest</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-table-body">
+              <tr><td colspan="5" style="text-align: center; color: var(--text-dim);">Click 'Reload Ledger' to inspect raw records</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: Playbooks -->
+    <section id="tab-playbooks" class="tab-content" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📋 Self-Improved Agent Playbooks (Replay-Benchmark Verified)</div>
+          <button class="btn btn-primary" onclick="window.loadPlaybooksView()" style="font-size: 11px; padding: 4px 12px;">↻ Refresh Playbooks</button>
+        </div>
+        <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid var(--gold-dark); border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12px; line-height: 1.5; color: #f1f5f9;">
+          <strong style="color: var(--gold);">💡 Autonomous Self-Improvement Architecture:</strong><br>
+          • <strong>V0 Baseline:</strong> All agents begin at pristine version V0, strictly governed by the Ambastion Research Charter.<br>
+          • <strong>Failure Triage:</strong> When a build or test fails, the Debugger diagnoses root cause.<br>
+          • <strong>Replay Benchmark Verification:</strong> The Retrospective agent extracts a rule and tests it against historical suites. Only rules that prevent regression without breaking existing passing tests are promoted.<br>
+          • <strong>Version Upgrades:</strong> Promoted rules advance the role to V1, V2, etc., and appear below.
+        </div>
+        <div id="playbooks-cards-container">
+          <p style="color: var(--text-dim); font-size: 12px;">Loading agent playbooks...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 7: Settings -->
+    <section id="tab-settings" class="tab-content" role="tabpanel">
+      <div id="settings-content-container">
+        <p style="color: var(--text-dim); font-size: 12px;">Loading configuration and credentials status...</p>
+      </div>
+    </section>
+
+    <!-- Tab 8: Terminal -->
+    <section id="tab-terminal" class="tab-content" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">💻 Live AG-UI Server-Sent Event (SSE) Stream</div>
+          <button class="btn btn-reject" id="btn-clear-terminal" style="font-size: 11px; padding: 4px 10px;">Clear</button>
+        </div>
+        <div class="terminal" id="terminal-log">
+          <div class="log-line">
+            <span class="log-time">[System]</span>
+            <span class="log-tag">INIT</span>
+            <span>AEOLUS Visual Control Center initialized with AG-UI Event Stream</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 9: Signal Lab & Radar -->
+    <section id="tab-radar" class="tab-content" role="tabpanel">
+      <div class="panel">
+        <div class="alert-banner warning">
+          <span>⚠️</span>
+          <div>
+            <strong>ILLUSTRATIVE - not engine data:</strong>
+            PhantomSky orbit engine and baseband synthesis are scheduled for release in R2.
+            The plots below are simulated semi-analytic visualizations for user interface verification only.
+          </div>
+        </div>
+
+        <div class="panel-header">
+          <div class="panel-title">📡 Constellation Sky Radar (GPS L1 & NavIC L5)</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);" id="radar-summary">
+            Simulated: 0 Sats
+          </div>
+        </div>
+        <div class="radar-container">
+          <canvas id="radarCanvas" width="460" height="460"></canvas>
+          <div style="flex: 1; min-width: 320px; overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sat ID</th>
+                  <th>System</th>
+                  <th>Azimuth</th>
+                  <th>Elevation</th>
+                  <th>Doppler</th>
+                  <th>Power</th>
+                  <th>C/N0</th>
+                </tr>
+              </thead>
+              <tbody id="sat-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Correlator & PSD Plots -->
+        <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+          <div>
+            <h4 style="font-size: 12px; margin-bottom: 8px; color: var(--cyan);">GPS L1 PSD (Simulated)</h4>
+            <canvas id="psdCanvas" width="520" height="280" style="width: 100%;"></canvas>
+          </div>
+          <div>
+            <h4 style="font-size: 12px; margin-bottom: 8px; color: var(--emerald);">Correlator Output SQM (Simulated)</h4>
+            <canvas id="correlatorCanvas" width="520" height="280" style="width: 100%;"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sliding Ticket Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="ticket-drawer" aria-labelledby="drawer-title" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <div id="drawer-title" style="font-size: 14px; font-weight: 800;">Ticket Details</div>
+      <button class="btn btn-secondary" id="drawer-close-btn" aria-label="Close drawer" style="padding: 4px 8px; font-size: 12px;">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <!-- Dynamically populated -->
+    </div>
+  </aside>
+
+  <!-- Accessible Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-title" id="confirm-modal-title">Confirm Action</div>
+      <div style="font-size: 13px; color: var(--text-muted); line-height: 1.5;" id="confirm-modal-message">
+        Are you sure you want to proceed with this operation?
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="confirm-modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="confirm-modal-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+</body>
+</html>

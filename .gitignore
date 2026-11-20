@@ -1,0 +1,37 @@
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+id_*
+credentials*
+secrets*
+
+# AEOLUS runtime state & scratch
+.aeolus/
+aeolus-replay-*/
+aeolus-sb-*/
+aeolus-demo-*/
+aeolus-e2e-*/
+aeolus-sec-test-*/
+aeolus-env-test-*/
+aeolus-ui-test-*/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Test / run artifacts
+junit_*.xml
+res_*.json
+build/
+dist/
+*.sig
+
+# External checkouts
+SigMF/
+

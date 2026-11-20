@@ -1,0 +1,11 @@
+{
+  "name": "IRNSS-SPS-ICD",
+  "source": "C:\\Users\\ADMIN\\aeolus-system\\irnss_sps_icd_version1.1-2017.pdf",
+  "sha256": "321573a6903ebc5d7392a1baa26795ccd6997100449cb79836f849498ea8216f",
+  "page_count": 72,
+  "size_bytes": 182383,
+  "original_bytes": 2060847,
+  "nul_count": 0,
+  "non_text_pct": 0.0,
+  "sections_indexed": 136
+}
